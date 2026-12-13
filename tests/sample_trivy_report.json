@@ -1,0 +1,85 @@
+{
+  "SchemaVersion": 2,
+  "ArtifactName": "bkimminich/juice-shop:latest",
+  "ArtifactType": "container_image",
+  "Results": [
+    {
+      "Target": "bkimminich/juice-shop:latest (debian 12.6)",
+      "Class": "os-pkgs",
+      "Type": "debian",
+      "Vulnerabilities": [
+        {
+          "VulnerabilityID": "CVE-2024-5535",
+          "PkgName": "openssl",
+          "InstalledVersion": "3.0.11-1~deb12u2",
+          "FixedVersion": "3.0.13-1~deb12u1",
+          "Severity": "CRITICAL",
+          "Title": "openssl: SSL_select_next_proto buffer overread",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2024-5535",
+          "CVSS": {
+            "nvd": {
+              "V3Score": 9.1
+            }
+          }
+        },
+        {
+          "VulnerabilityID": "CVE-2024-5535",
+          "PkgName": "openssl",
+          "InstalledVersion": "3.0.11-1~deb12u2",
+          "FixedVersion": "3.0.13-1~deb12u1",
+          "Severity": "CRITICAL",
+          "Title": "openssl: SSL_select_next_proto buffer overread",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2024-5535",
+          "CVSS": {
+            "nvd": {
+              "V3Score": 9.1
+            }
+          }
+        },
+        {
+          "VulnerabilityID": "CVE-2024-0001",
+          "PkgName": "libunfixable0",
+          "InstalledVersion": "1.2.0",
+          "Severity": "CRITICAL",
+          "Title": "libunfixable0: Unpatched upstream issue",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2024-0001"
+        }
+      ]
+    },
+    {
+      "Target": "juice-shop/package-lock.json",
+      "Class": "lang-pkgs",
+      "Type": "npm",
+      "Vulnerabilities": [
+        {
+          "VulnerabilityID": "CVE-2024-29041",
+          "PkgName": "express",
+          "InstalledVersion": "4.18.2",
+          "FixedVersion": "4.19.2",
+          "Severity": "HIGH",
+          "Title": "express: Open Redirect via malformed URL",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2024-29041",
+          "CVSS": {
+            "ghsa": {
+              "V3Score": 7.5
+            }
+          }
+        },
+        {
+          "VulnerabilityID": "CVE-2024-4067",
+          "PkgName": "micromatch",
+          "InstalledVersion": "4.0.5",
+          "FixedVersion": "4.0.8",
+          "Severity": "MEDIUM",
+          "Title": "micromatch: ReDoS in braces/micromatch",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2024-4067",
+          "CVSS": {
+            "nvd": {
+              "V3Score": 5.3
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
