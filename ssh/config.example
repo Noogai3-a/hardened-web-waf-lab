@@ -1,0 +1,21 @@
+# Copy to %USERPROFILE%\.ssh\config (Windows) or ~/.ssh/config (Linux/WSL)
+# Replace IPs, usernames, and key path to match your VMware VMnet8 / VMnet2 setup.
+
+Host bastion-01
+    HostName 10.81.23.140
+    User lab
+    Port 22
+    IdentityFile ~/.ssh/momo_lab_ed25519
+    IdentitiesOnly yes
+    ServerAliveInterval 60
+    ServerAliveCountMax 3
+
+Host web-edge-01
+    HostName 10.81.68.20
+    User web-edge-01
+    Port 22
+    ProxyJump bastion-01
+    IdentityFile ~/.ssh/momo_lab_ed25519
+    IdentitiesOnly yes
+    ServerAliveInterval 60
+    ServerAliveCountMax 3
