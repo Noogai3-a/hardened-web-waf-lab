@@ -1,0 +1,60 @@
+services:
+  waf-edge:
+    image: owasp/modsecurity-crs:nginx
+    container_name: waf-edge
+    restart: unless-stopped
+    depends_on:
+      - juice-shop
+    ports:
+      - "${EDGE_BIND_IP:-0.0.0.0}:80:8080"
+      - "${EDGE_BIND_IP:-0.0.0.0}:443:8443"
+    environment:
+      - BACKEND=http://juice-shop:3000
+      - PORT=8080
+      - SSL_PORT=8443
+      - MODSEC_RULE_ENGINE=${MODSEC_RULE_ENGINE:-On}
+      - BLOCKING_PARANOIA=${BLOCKING_PARANOIA:-1}
+      - ANOMALY_INBOUND=${ANOMALY_INBOUND:-5}
+      - ANOMALY_OUTBOUND=${ANOMALY_OUTBOUND:-4}
+      - MODSEC_AUDIT_ENGINE=RelevantOnly
+      - MODSEC_AUDIT_LOG=/var/log/modsec/modsec_audit.log
+      - MODSEC_AUDIT_LOG_TYPE=Serial
+      - MODSEC_AUDIT_LOG_FORMAT=Native
+      - MODSEC_AUDIT_LOG_PARTS=ABIJDEFHZ
+      - MODSEC_AUDIT_LOG_RELEVANT_STATUS=^(?:5|4(?!04))
+    volumes:
+      - ../nginx-waf/default.conf:/etc/nginx/templates/conf.d/default.conf.template:ro
+      - ../nginx-waf/modsecurity-custom.conf:/etc/modsecurity.d/owasp-crs/rules/REQUEST-900-EXCLUSION-RULES-BEFORE-CRS.conf:ro
+      - ./certs/server.crt:/etc/nginx/conf/server.crt:ro
+      - ./certs/server.key:/etc/nginx/conf/server.key:ro
+      - ./logs:/var/log/modsec
+    networks:
+      - edge_public
+      - app_internal
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 256m
+    pids_limit: 128
+
+  juice-shop:
+    image: bkimminich/juice-shop:latest
+    container_name: juice-shop
+    restart: unless-stopped
+    # Intentionally NO `ports:` mapping - reachable only by waf-edge via app_internal
+    expose:
+      - "3000"
+    networks:
+      - app_internal
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    mem_limit: 512m
+    pids_limit: 256
+
+networks:
+  edge_public:
+    driver: bridge
+  app_internal:
+    driver: bridge
+    internal: true
